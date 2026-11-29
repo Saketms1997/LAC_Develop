@@ -87,7 +87,7 @@ export const CategoryCard = ({ category, icon: Icon }) => {
     <motion.a
       href={`/products?category=${category.id}`}
       whileHover={{ y: -8 }}
-      className="bg-white rounded-lg p-8 text-center hover:shadow-2xl transition-shadow cursor-pointer border border-stone-100"
+      className="bg-white rounded-lg p-8 text-center hover:shadow-2xl transition-shadow cursor-pointer border border-stone-200 shadow-sm"
     >
       <div className="bg-gradient-to-br from-stone-100 to-marble-beige w-16 h-16 rounded-lg flex items-center justify-center mx-auto mb-4">
         {Icon && <Icon size={32} className="text-stone-800" />}
@@ -103,7 +103,7 @@ export const TestimonialCard = ({ testimonial }) => {
     <motion.div
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
-      className="bg-white rounded-lg p-8 border border-stone-100"
+      className="bg-white rounded-lg p-8 border border-stone-200 shadow-sm"
     >
       {/* Rating */}
       <div className="flex gap-1 mb-4">
@@ -135,7 +135,7 @@ export const FeatureCard = ({ icon: Icon, title, description }) => {
   return (
     <motion.div
       whileHover={{ scale: 1.05 }}
-      className="bg-white rounded-lg p-8 text-center border border-stone-100 hover:shadow-lg transition-shadow"
+      className="bg-white rounded-lg p-8 text-center border border-stone-200 shadow-sm hover:shadow-lg transition-shadow"
     >
       <div className="bg-gradient-to-br from-stone-100 to-marble-beige w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
         {Icon && <Icon size={32} className="text-stone-800" />}

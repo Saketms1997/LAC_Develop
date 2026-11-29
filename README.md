@@ -173,10 +173,10 @@ Edit `src/config/constants.js`:
 ```javascript
 export const COMPANY = {
   name: 'Premium Stone Enterprises',
-  phone: '+91-9876543210',
+  phone: '+91-9782195383',
   email: 'info@premiumstone.com',
   address: 'Stone Plaza, Industrial Area, Jaipur, Rajasthan 302001',
-  whatsappPhone: '919876543210', // No + or spaces
+  whatsappPhone: '919782195383', // No + or spaces
   ...
 };
 ```

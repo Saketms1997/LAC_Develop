@@ -1,4 +1,9 @@
-export const WHATSAPP_NUMBER = '+919876543210'; // Configurable WhatsApp business number
+// WhatsApp business number (country code + 10 digits). Can be overridden per
+// deployment with VITE_WHATSAPP_NUMBER in a .env file; anything that is not a
+// valid number is ignored and the default is used.
+const DEFAULT_WHATSAPP = '919782195383';
+const envNumber = String(import.meta.env?.VITE_WHATSAPP_NUMBER || '').replace(/\D/g, '');
+export const WHATSAPP_NUMBER = /^\d{11,13}$/.test(envNumber) ? envNumber : DEFAULT_WHATSAPP;
 
 export const COMPANY_INFO = {
   name: 'LAC Stones Pvt. Ltd.',
@@ -6,7 +11,7 @@ export const COMPANY_INFO = {
   tagline: 'Nature, Crafted for Timeless Spaces.',
   description: 'Your trusted partner for premium marble, granite, natural stones, and tiles',
   email: 'info@lacstones.com',
-  phone: '+91-9876543210',
+  phone: '+91-9782195383',
   address: 'Stone Plaza, Industrial Area, Jaipur, Rajasthan 302001, India',
   established: 2010,
   experience: 'Over 15 years of excellence in natural stone supply and services',

@@ -60,7 +60,7 @@ const AboutPage = () => {
       </section>
 
       {/* Breadcrumb */}
-      <div className="bg-white border-b">
+      <div className="bg-marble-cream border-b">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
           <Breadcrumb items={breadcrumbs} />
         </div>
@@ -163,7 +163,7 @@ const AboutPage = () => {
       </section>
 
       {/* Quality Assurance */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-marble-cream">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
           <div className="text-center mb-16">
             <span className="text-yellow-600 font-semibold uppercase tracking-wider">Our Guarantee</span>
@@ -193,7 +193,7 @@ const AboutPage = () => {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.1 }}
-                className="bg-marble-cream rounded-lg p-8 border border-stone-100"
+                className="bg-white rounded-lg p-8 border border-stone-200"
               >
                 <h3 className="text-xl font-semibold text-stone-900 mb-3">{section.title}</h3>
                 <p className="text-stone-600 mb-6">{section.description}</p>

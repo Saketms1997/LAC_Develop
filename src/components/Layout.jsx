@@ -227,7 +227,7 @@ export const Footer = () => {
             </div>
             <div>
               <h5 className="font-semibold mb-2">Phone</h5>
-              <p className="text-stone-300">+91-9876543210</p>
+              <p className="text-stone-300">+91-9782195383</p>
             </div>
           </div>
           <div className="text-center border-t border-stone-800 pt-6 text-stone-400">

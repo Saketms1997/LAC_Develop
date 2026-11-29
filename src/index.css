@@ -4,7 +4,7 @@
 
 /* Brand palette taken from the LAC Stones logo: ivory marble, brushed gold, near-black. */
 @theme {
-  --color-stone-50: #f8f4ec;
+  --color-stone-50: #f1eadc;
   --color-stone-100: #efe8da;
   --color-stone-200: #e0d6c3;
   --color-stone-300: #c9bda6;
@@ -26,9 +26,9 @@
   --color-yellow-800: #6c541d;
   --color-yellow-900: #4a3a15;
 
-  --color-marble-white: #fbf8f2;
-  --color-marble-cream: #f3ece0;
-  --color-marble-beige: #e6dac4;
+  --color-marble-white: #ebe2d0;
+  --color-marble-cream: #e2d6bf;
+  --color-marble-beige: #d4c5a6;
 
   --font-sans: 'Jost', system-ui, sans-serif;
   --font-serif: 'Cormorant Garamond', Georgia, serif;
@@ -155,7 +155,8 @@
     background-color: #fff;
     border-radius: 1rem;
     overflow: hidden;
-    border: 1px solid rgba(20, 18, 15, 0.07);
+    border: 1px solid rgba(20, 18, 15, 0.12);
+    box-shadow: 0 6px 18px -10px rgba(20, 18, 15, 0.25);
     transition: box-shadow 0.4s, transform 0.4s, border-color 0.4s;
   }
   .product-card:hover {
@@ -237,4 +238,15 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .floating-stones img { animation: none; }
+}
+
+/* Cards are fully opaque and sit above the floating stone swatches,
+   so the stones never show through or tint them. */
+.product-card,
+.bg-white.rounded-lg,
+.bg-white.rounded-xl,
+.bg-white.rounded-2xl {
+  position: relative;
+  z-index: 2;
+  opacity: 1;
 }

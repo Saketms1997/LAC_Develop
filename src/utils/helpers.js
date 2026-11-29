@@ -1,14 +1,24 @@
 import { WHATSAPP_NUMBER, COMPANY_INFO } from '../config/constants';
 import { addEnquiry } from '../services/store';
 
+// Strip control/markup characters and cap length so user-supplied text can
+// never smuggle anything unexpected into the prefilled message.
+const sanitizeText = (text, max = 120) =>
+  String(text ?? '')
+    .replace(/[\u0000-\u001f\u007f<>]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, max);
+
+// Always points at https://wa.me/<fixed number>; the number comes from config,
+// never from user input, and the text is URL-encoded.
 export const generateWhatsAppLink = (productName = null) => {
-  let message = productName
-    ? `Hello, I am interested in ${productName}. Please share the price, availability, sizes, and additional details.`
+  const name = sanitizeText(productName);
+  const message = name
+    ? `Hello, I am interested in ${name}. Please share the price, availability, sizes, and additional details.`
     : `Hello, I would like to inquire about your products and services. Please get in touch.`;
-  
-  // Encode message for URL
-  const encodedMessage = encodeURIComponent(message);
-  return `https://wa.me/${WHATSAPP_NUMBER.replace(/\D/g, '')}?text=${encodedMessage}`;
+
+  return `https://wa.me/${getWhatsAppPhone()}?text=${encodeURIComponent(message)}`;
 };
 
 export const getWhatsAppPhone = () => {

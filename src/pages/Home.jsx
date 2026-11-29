@@ -84,7 +84,7 @@ const HomePage = () => {
       </section>
 
       {/* Categories Section */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-marble-cream">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
           <div className="text-center mb-16">
             <span className="text-yellow-600 font-semibold uppercase tracking-wider">Our Collections</span>
@@ -106,7 +106,7 @@ const HomePage = () => {
                 <motion.div
                   key={key}
                   whileHover={{ y: -8 }}
-                  className="bg-marble-cream rounded-2xl p-8 text-center hover:shadow-2xl transition-shadow cursor-pointer border border-stone-200 hover:border-yellow-600/50"
+                  className="bg-white rounded-2xl p-8 text-center hover:shadow-2xl transition-shadow cursor-pointer border border-stone-200 hover:border-yellow-600/50"
                   onClick={() => (window.location.href = `/products?category=${key}`)}
                 >
                   <div className="bg-white w-16 h-16 rounded-full shadow-sm flex items-center justify-center mx-auto mb-5">
@@ -147,7 +147,7 @@ const HomePage = () => {
       </section>
 
       {/* Why Choose Us */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-marble-cream">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
           <div className="text-center mb-16">
             <span className="text-yellow-600 font-semibold uppercase tracking-wider">Our Strength</span>
@@ -190,7 +190,7 @@ const HomePage = () => {
       </section>
 
       {/* Featured Projects */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-marble-cream">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
           <div className="text-center mb-16">
             <span className="text-yellow-600 font-semibold uppercase tracking-wider">Our Work</span>

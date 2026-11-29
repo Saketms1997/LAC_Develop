@@ -72,7 +72,7 @@ const ProductDetailPage = () => {
       <WhatsAppButton />
 
       {/* Breadcrumb */}
-      <div className="bg-white border-b sticky top-16 z-30">
+      <div className="bg-marble-cream border-b sticky top-16 z-30">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
           <Breadcrumb items={breadcrumbs} />
         </div>

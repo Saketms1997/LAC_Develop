@@ -99,7 +99,7 @@ const ContactPage = () => {
       </section>
 
       {/* Breadcrumb */}
-      <div className="bg-white border-b">
+      <div className="bg-marble-cream border-b">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
           <Breadcrumb items={breadcrumbs} />
         </div>
@@ -228,7 +228,7 @@ const ContactPage = () => {
                   onChange={handleChange}
                   error={errors.phone}
                   required
-                  placeholder="+91-9876543210"
+                  placeholder="+91-9782195383"
                 />
 
                 <FormSelect
