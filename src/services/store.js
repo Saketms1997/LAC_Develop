@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import { PRODUCTS, CATEGORIES } from '../data/products';
+import { CNC_PRODUCTS, CNC_CATEGORY } from '../data/cnc';
 
 /*
  * Data layer. Everything the site and the admin panel read/write goes through here.
@@ -25,11 +26,26 @@ const cache = {};
 
 const emit = () => listeners.forEach((listener) => listener());
 
+// Visitors/admins with data already saved in localStorage predate the CNC range: add it once.
+const withCnc = (name, data) => {
+  try {
+    if (name === 'categories' && data && !data.cnc) return { cnc: CNC_CATEGORY, ...data };
+    if (name === 'products' && Array.isArray(data) && !localStorage.getItem('ps_cnc_seeded')) {
+      localStorage.setItem('ps_cnc_seeded', '1');
+      const have = new Set(data.map((p) => p.id));
+      return [...CNC_PRODUCTS.filter((p) => !have.has(p.id)), ...data];
+    }
+  } catch {
+    /* storage unavailable */
+  }
+  return data;
+};
+
 const read = (name) => {
   if (!(name in cache)) {
     try {
       const raw = localStorage.getItem(KEYS[name]);
-      cache[name] = raw ? JSON.parse(raw) : DEFAULTS[name];
+      cache[name] = raw ? withCnc(name, JSON.parse(raw)) : DEFAULTS[name];
     } catch {
       cache[name] = DEFAULTS[name];
     }

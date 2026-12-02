@@ -98,7 +98,7 @@ const ProductsPage = () => {
               Our Products
             </h1>
             <p className="text-lg text-marble-cream max-w-2xl mx-auto">
-              Browse our comprehensive collection of premium marble, granite, natural stones, and tiles.
+              Our specialty is custom CNC-carved stone. Browse it alongside our premium marble, granite, natural stones and tiles.
             </p>
           </motion.div>
         </div>

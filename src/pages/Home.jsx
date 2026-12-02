@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ChevronRight, Award, TrendingUp, Zap, DollarSign, Users, Shield, ArrowRight } from 'lucide-react';
+import CncTimeline from '../components/CncTimeline';
+import { AudienceSection, ProcessSection, ExportSection } from '../components/TradeSections';
 import { ProductCard, TestimonialCard, FeatureCard, ProjectCard } from '../components/Cards';
 import { Navbar, Footer, WhatsAppButton, Breadcrumb } from '../components/Layout';
 import { useProducts, useCategories } from '../services/store';
@@ -59,7 +61,7 @@ const HomePage = () => {
               Transforming Spaces with <span className="italic text-yellow-700">Nature's Finest Stones.</span>
             </h1>
             <p className="text-lg md:text-xl font-light text-stone-700 mb-10 max-w-lg">
-              Discover premium-quality marble, granite, natural stones, and tiles for your dream spaces.
+              Custom CNC-carved stone, plus premium marble, granite, natural stones and tiles for your dream spaces.
             </p>
 
             <div className="flex gap-4 flex-wrap">
@@ -76,12 +78,26 @@ const HomePage = () => {
               </a>
             </div>
 
-            <p className="mt-12 text-xs font-medium uppercase tracking-[0.3em] text-stone-500">
-              Marble &middot; Granite &middot; Natural Stone &middot; Tiles
+            <p className="mt-8 text-sm text-stone-700">
+              Architect, builder or importer?{' '}
+              <a href="/trade" className="font-semibold text-yellow-700 underline underline-offset-4 hover:text-stone-900">
+                Request a trade quote &rarr;
+              </a>
+            </p>
+            <p className="mt-6 text-xs font-medium uppercase tracking-[0.3em] text-stone-500">
+              CNC Carving &middot; Marble &middot; Granite &middot; Natural Stone &middot; Shipped Worldwide
             </p>
           </motion.div>
         </div>
       </section>
+
+      {/* CNC showcase: the business focus, right under the hero */}
+      <CncTimeline />
+
+      {/* International trade: who we serve, how we work, export terms */}
+      <AudienceSection />
+      <ProcessSection />
+      <ExportSection />
 
       {/* Categories Section */}
       <section className="py-20 bg-marble-cream">
@@ -95,7 +111,7 @@ const HomePage = () => {
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {Object.entries(CATEGORIES).slice(0, 4).map(([key, category]) => {
+            {Object.entries(CATEGORIES).filter(([key]) => key !== 'cnc').slice(0, 4).map(([key, category]) => {
               const icons = {
                 marble: Award,
                 granite: Shield,
@@ -241,14 +257,14 @@ const HomePage = () => {
             whileInView={{ opacity: 1, y: 0 }}
           >
             <h2 className="text-4xl md:text-5xl font-serif font-bold text-white mb-6">
-              Ready to Transform Your Space?
+              Have a Project? Send Us Your Drawings.
             </h2>
             <p className="text-lg text-marble-cream mb-8">
-              Connect with our experts for personalized consultation and competitive quotes.
+              Architects, builders and importers worldwide: get a detailed quotation for CNC-carved stone and natural stone, shipped to your site.
             </p>
             <div className="flex gap-4 flex-wrap justify-center">
-              <a href="/contact" className="btn-primary">
-                Get in Touch
+              <a href="/trade#trade-form" className="btn-primary">
+                Request a Trade Quote
               </a>
               <a
                 href={generateWhatsAppLink()}

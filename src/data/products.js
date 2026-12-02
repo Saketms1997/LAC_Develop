@@ -1,4 +1,6 @@
-export const PRODUCTS = [
+import { CNC_PRODUCTS, CNC_CATEGORY } from './cnc';
+
+const STONE_PRODUCTS = [
   {
     "id": "amazonite-posedian-quartzite",
     "name": "Amazonite Posedian Quartzite",
@@ -885,7 +887,11 @@ export const PRODUCTS = [
   }
 ];
 
+// CNC products lead the catalogue: that is the business focus.
+export const PRODUCTS = [...CNC_PRODUCTS, ...STONE_PRODUCTS];
+
 export const CATEGORIES = {
+  cnc: CNC_CATEGORY,
   marble: {
     name: 'Marble',
     description: 'Premium marble from India and international sources',

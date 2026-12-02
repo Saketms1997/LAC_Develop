@@ -254,9 +254,12 @@ const ProductDetailPage = () => {
                     <MessageCircle size={20} />
                     Enquire on WhatsApp
                   </a>
-                  <a href="/contact" className="btn-secondary w-full block text-center">
-                    Request Quote
+                  <a href={`/trade?product=${encodeURIComponent(product.name)}#trade-form`} className="btn-secondary w-full block text-center">
+                    Request Trade / Export Quote
                   </a>
+                  <p className="text-xs text-stone-500 text-center">
+                    Architects, builders &amp; importers: send drawings, we ship worldwide.
+                  </p>
                 </div>
 
                 {/* Share & Like */}

@@ -1,8 +1,13 @@
 export const SEO_METADATA = {
   home: {
-    title: 'Marble, Granite & Natural Stone Supplier | LAC Stones Pvt. Ltd.',
-    description: 'Transforming spaces with nature\'s finest stones. Premium marble, granite, natural stones & tiles supplier in Jaipur, Rajasthan. Free quotes & expert consultation.',
-    keywords: 'marble supplier, granite supplier, natural stone, marble slabs, granite slabs, tiles showroom, stone dealer, Jaipur',
+    title: 'CNC Stone Carving & Marble, Granite Exporter from India | LAC Stones',
+    description: 'Custom CNC-carved stone, marble, granite and natural stone, made to your drawings and shipped worldwide from Jaipur, India. Trade quotes for architects, builders and importers.',
+    keywords: 'CNC stone carving, stone exporter India, marble exporter, granite exporter, natural stone supplier, custom stone fabrication, jali screen, 3D wall panel, Jaipur',
+  },
+  trade: {
+    title: 'Trade & Export: Custom CNC Stone for Architects & Importers | LAC Stones',
+    description: 'Send your drawings (DWG, DXF, STEP, PDF) and get a quote for CNC-carved stone, marble and granite. Export-grade packing, worldwide shipping from Jaipur, India.',
+    keywords: 'stone exporter India, CNC stone fabrication, marble supplier for architects, natural stone importers, custom stone from drawings, FOB CIF stone export',
   },
   products: {
     title: 'Premium Marble, Granite & Natural Stones Catalogue | LAC Stones',

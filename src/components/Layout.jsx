@@ -1,6 +1,7 @@
 import React from 'react';
 import { ChevronRight, MessageCircle } from 'lucide-react';
 import { generateWhatsAppLink, getWhatsAppPhone } from '../utils/helpers';
+import ThemeToggle from './ThemeToggle';
 
 export const Navbar = ({ isOpen, setIsOpen }) => {
   const [scrolled, setScrolled] = React.useState(false);
@@ -17,6 +18,7 @@ export const Navbar = ({ isOpen, setIsOpen }) => {
     { label: 'Home', path: '/' },
     { label: 'Products', path: '/products' },
     { label: 'Projects', path: '/projects' },
+    { label: 'Trade', path: '/trade' },
     { label: 'About', path: '/about' },
     { label: 'Contact', path: '/contact' },
   ];
@@ -42,21 +44,21 @@ export const Navbar = ({ isOpen, setIsOpen }) => {
               height="50"
               className="h-12 w-auto drop-shadow-sm transition-transform duration-500 group-hover:scale-105"
             />
-            <span className="flex flex-col leading-none">
-              <span className="font-sans font-medium tracking-[0.22em] sm:tracking-[0.28em] text-stone-900 text-base sm:text-lg">LAC STONES</span>
+            <span className="flex flex-col leading-none whitespace-nowrap">
+              <span className="font-sans font-medium tracking-[0.2em] md:tracking-[0.16em] lg:tracking-[0.2em] xl:tracking-[0.28em] text-stone-900 text-base sm:text-lg">LAC STONES</span>
               <span className="font-sans text-[0.6rem] tracking-[0.45em] text-yellow-700 mt-1.5">PVT. LTD.</span>
             </span>
           </a>
 
           {/* Desktop Nav */}
-          <div className="hidden md:flex gap-9">
+          <div className="hidden md:flex gap-4 lg:gap-6 xl:gap-9">
             {navLinks.map((link) => {
               const active = link.path === '/' ? currentPath === '/' : currentPath.startsWith(link.path);
               return (
                 <a
                   key={link.path}
                   href={link.path}
-                  className={`relative text-[0.8rem] font-medium uppercase tracking-[0.18em] py-2 transition-colors after:absolute after:left-0 after:bottom-0 after:h-px after:bg-yellow-600 after:transition-all after:duration-300 ${
+                  className={`relative whitespace-nowrap text-[0.75rem] lg:text-[0.8rem] font-medium uppercase tracking-[0.18em] py-2 transition-colors after:absolute after:left-0 after:bottom-0 after:h-px after:bg-yellow-600 after:transition-all after:duration-300 ${
                     active
                       ? 'text-stone-900 after:w-full'
                       : 'text-stone-600 hover:text-stone-900 after:w-0 hover:after:w-full'
@@ -69,19 +71,21 @@ export const Navbar = ({ isOpen, setIsOpen }) => {
           </div>
 
           {/* CTA Button */}
-          <div className="hidden md:flex gap-4 items-center">
+          <div className="hidden md:flex gap-3 lg:gap-4 items-center">
+            <ThemeToggle />
             <a
               href={generateWhatsAppLink()}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-accent flex items-center gap-2 !py-2.5 !px-5"
+              className="btn-accent hidden lg:flex items-center gap-2 whitespace-nowrap !py-2.5 !px-5"
             >
               <MessageCircle size={16} />
               <span>Chat Now</span>
             </a>
           </div>
 
-          {/* Mobile Menu Button */}
+          {/* Mobile: theme toggle + menu button */}
+          <ThemeToggle className="md:hidden ml-auto mr-2" />
           <button
             onClick={() => setIsOpen(!isOpen)}
             className="md:hidden focus:outline-none p-2"
@@ -126,6 +130,7 @@ export const Navbar = ({ isOpen, setIsOpen }) => {
 export const Footer = () => {
   const footerLinks = {
     products: [
+      { id: 'cnc', label: 'CNC Stone Products', path: '/products?category=cnc' },
       { id: 'marble', label: 'Marble', path: '/products?category=marble' },
       { id: 'granite', label: 'Granite', path: '/products?category=granite' },
       { id: 'natural-stones', label: 'Natural Stones', path: '/products?category=natural-stones' },
@@ -134,12 +139,13 @@ export const Footer = () => {
     company: [
       { id: 'about', label: 'About Us', path: '/about' },
       { id: 'projects', label: 'Our Projects', path: '/projects' },
+      { id: 'trade', label: 'Trade & Export', path: '/trade' },
       { id: 'quality', label: 'Quality Assurance', path: '#' },
       { id: 'blog', label: 'Blog', path: '#' },
     ],
     support: [
       { id: 'contact', label: 'Contact Us', path: '/contact' },
-      { id: 'faq', label: 'FAQ', path: '#' },
+      { id: 'faq', label: 'Export FAQ', path: '/trade#faq-heading' },
       { id: 'privacy', label: 'Privacy Policy', path: '#' },
       { id: 'terms', label: 'Terms & Conditions', path: '#' },
     ],

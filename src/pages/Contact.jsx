@@ -228,7 +228,7 @@ const ContactPage = () => {
                   onChange={handleChange}
                   error={errors.phone}
                   required
-                  placeholder="+91-9782195383"
+                  placeholder="+1 415 555 0132 (with country code)"
                 />
 
                 <FormSelect

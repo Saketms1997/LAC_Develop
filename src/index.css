@@ -250,3 +250,295 @@
   z-index: 2;
   opacity: 1;
 }
+
+/* =====================================================================
+   Dark theme  —  <html data-theme="dark">
+   Remaps the brand tokens (warm near-black "polished stone" surfaces,
+   ivory text, brushed-gold accents) so every existing utility class
+   adapts without touching the markup.
+   ===================================================================== */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --color-marble-white: #14120f;
+  --color-marble-cream: #1b1814;
+  --color-marble-beige: #2a251e;
+
+  /* Inverted neutral scale: low numbers = subtle surfaces/borders, high = text */
+  --color-stone-50: #1a1713;
+  --color-stone-100: #221e19;
+  --color-stone-200: #332d25;
+  --color-stone-300: #4a4236;
+  --color-stone-400: #8f8470;
+  --color-stone-500: #a89c86;
+  --color-stone-600: #c0b5a0;
+  --color-stone-700: #d4cab6;
+  --color-stone-800: #e6dcc8;
+  --color-stone-900: #f4ecdc;
+
+  /* Gold: brighter for text on dark, light tints become dark tints */
+  --color-yellow-50: #2a2210;
+  --color-yellow-100: #3a2f12;
+  --color-yellow-200: #6c541d;
+  --color-yellow-700: #dcbc5e;
+
+  /* Status tints (pastel backgrounds → deep tints, dark text → light text) */
+  --color-red-50: #2a1614;
+  --color-red-100: #3a1c19;
+  --color-red-200: #5a2a26;
+  --color-red-300: #f08a82;
+  --color-red-600: #f28b83;
+  --color-red-700: #f5a49d;
+  --color-green-50: #14261a;
+  --color-green-100: #1b3322;
+  --color-green-200: #245232;
+  --color-green-600: #5fcf80;
+  --color-green-700: #7bd994;
+  --color-green-900: #b4ebc3;
+}
+
+/* Areas that are dark in BOTH themes (footer, dark gradient banners) keep the
+   original palette, so their light-on-dark text stays readable. */
+:root[data-theme="dark"] footer,
+:root[data-theme="dark"] aside[class*="bg-stone-800"],
+:root[data-theme="dark"] header[class*="bg-stone-800"],
+:root[data-theme="dark"] [class*="to-stone-900"] {
+  --color-stone-50: #f1eadc;
+  --color-stone-100: #efe8da;
+  --color-stone-200: #e0d6c3;
+  --color-stone-300: #c9bda6;
+  --color-stone-400: #a89c86;
+  --color-stone-500: #857a68;
+  --color-stone-600: #655c4e;
+  --color-stone-700: #463f35;
+  --color-stone-800: #25211c;
+  --color-stone-900: #14120f;
+  --color-yellow-700: #957425;
+}
+:root[data-theme="dark"] footer {
+  border-top: 1px solid rgba(207, 169, 79, 0.18);
+}
+
+:root[data-theme="dark"] ::selection {
+  background: var(--color-yellow-600);
+  color: #14120f;
+}
+
+/* Buttons */
+:root[data-theme="dark"] .btn-primary {
+  background-color: var(--color-stone-900);
+  color: #14120f;
+}
+:root[data-theme="dark"] .btn-primary:hover {
+  background-color: var(--color-yellow-500);
+  color: #14120f;
+}
+:root[data-theme="dark"] .btn-secondary:hover {
+  color: #14120f;
+}
+
+/* Cards & white panels */
+:root[data-theme="dark"] .product-card,
+:root[data-theme="dark"] .bg-white:not(.rounded-full) {
+  background-color: #1f1b16;
+}
+:root[data-theme="dark"] .bg-white.rounded-full.shadow-sm {
+  background-color: #2a251e;
+}
+:root[data-theme="dark"] .product-card {
+  border-color: rgba(244, 236, 220, 0.1);
+  box-shadow: 0 6px 18px -10px rgba(0, 0, 0, 0.6);
+}
+:root[data-theme="dark"] .product-card:hover,
+:root[data-theme="dark"] .card-hover:hover {
+  box-shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.8);
+}
+:root[data-theme="dark"] .shadow-sm,
+:root[data-theme="dark"] .shadow-lg,
+:root[data-theme="dark"] .hover\:shadow-2xl:hover,
+:root[data-theme="dark"] .hover\:shadow-lg:hover {
+  --tw-shadow-color: rgba(0, 0, 0, 0.55);
+}
+
+/* Form controls */
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] select,
+:root[data-theme="dark"] textarea {
+  background-color: #1f1b16;
+  color: var(--color-stone-900);
+  border-color: var(--color-stone-300);
+}
+:root[data-theme="dark"] input::placeholder,
+:root[data-theme="dark"] textarea::placeholder {
+  color: var(--color-stone-400);
+}
+:root[data-theme="dark"] option {
+  background-color: #1f1b16;
+  color: var(--color-stone-900);
+}
+
+/* Imagery: tame bright artwork so it doesn't glare against dark surfaces */
+:root[data-theme="dark"] .hero-art {
+  filter: brightness(0.5) saturate(0.95) contrast(1.05);
+}
+:root[data-theme="dark"] .floating-stones img {
+  mix-blend-mode: normal;
+  opacity: 0.1;
+  filter: brightness(0.8);
+  box-shadow: none;
+}
+:root[data-theme="dark"] iframe[src*="google.com/maps"],
+:root[data-theme="dark"] iframe[src*="maps"] {
+  filter: invert(0.92) hue-rotate(180deg) contrast(0.9);
+}
+
+/* Smooth, but not on first paint and not for reduced-motion users */
+@media (prefers-reduced-motion: no-preference) {
+  body,
+  nav,
+  section,
+  footer,
+  .product-card {
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+  }
+}
+
+/* =====================================================================
+   CNC timeline (home page): continuously scrolling strip of CNC work
+   ===================================================================== */
+.cnc-viewport {
+  overflow: hidden;
+  padding: 0 0 0.5rem;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%);
+  outline-offset: -2px;
+}
+.cnc-rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0.55rem;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-yellow-500) 12%, var(--color-yellow-500) 88%, transparent);
+  opacity: 0.75;
+}
+.cnc-track {
+  display: flex;
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: cncScroll var(--cnc-duration, 60s) linear infinite;
+  will-change: transform;
+}
+.cnc-viewport:hover .cnc-track,
+.cnc-viewport:focus-within .cnc-track,
+.cnc-track[data-paused="true"] {
+  animation-play-state: paused;
+}
+@keyframes cncScroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.cnc-item {
+  flex: 0 0 auto;
+  width: min(72vw, 300px);
+  margin-right: 1.75rem;
+}
+.cnc-node {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  height: 1.1rem;
+  margin-bottom: 1.1rem;
+}
+.cnc-dot {
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 9999px;
+  background: var(--color-yellow-500);
+  box-shadow: 0 0 0 4px rgba(194, 157, 66, 0.25), 0 0 16px rgba(207, 169, 79, 0.6);
+}
+.cnc-step {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  color: var(--color-yellow-300);
+}
+.cnc-card {
+  display: block;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: #1c1813;
+  border: 1px solid rgba(207, 169, 79, 0.22);
+  transition: transform 0.4s, border-color 0.4s, box-shadow 0.4s;
+}
+.cnc-card:hover,
+.cnc-card:focus-visible {
+  transform: translateY(-6px);
+  border-color: rgba(207, 169, 79, 0.65);
+  box-shadow: 0 24px 40px -18px rgba(0, 0, 0, 0.8);
+}
+.cnc-frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background: #0f0d0a;
+  overflow: hidden;
+}
+.cnc-media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s;
+}
+.cnc-card:hover .cnc-media {
+  transform: scale(1.05);
+}
+.cnc-tag {
+  position: absolute;
+  top: 0.8rem;
+  left: 0.8rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 9999px;
+  background: rgba(20, 18, 15, 0.78);
+  backdrop-filter: blur(4px);
+  color: var(--color-yellow-300);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.cnc-body {
+  padding: 1.1rem 1.2rem 1.4rem;
+}
+.cnc-body h3 {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: #fff;
+  margin-bottom: 0.45rem;
+}
+.cnc-body p {
+  font-size: 0.85rem;
+  font-weight: 300;
+  line-height: 1.5;
+  color: #cdc3ae;
+}
+
+/* Reduced motion: no auto-scroll; let people swipe/scroll the strip themselves. */
+@media (prefers-reduced-motion: reduce) {
+  .cnc-track { animation: none; }
+  .cnc-viewport { overflow-x: auto; }
+}
+
+/* Keep the CNC showcase above the decorative floating stones. */
+.cnc-section {
+  position: relative;
+  z-index: 2;
+}
+
+/* Trade pages: FAQ accordion */
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary:focus-visible { outline: 2px solid var(--color-yellow-600); outline-offset: 2px; border-radius: 0.75rem; }

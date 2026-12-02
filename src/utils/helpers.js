@@ -12,11 +12,13 @@ const sanitizeText = (text, max = 120) =>
 
 // Always points at https://wa.me/<fixed number>; the number comes from config,
 // never from user input, and the text is URL-encoded.
-export const generateWhatsAppLink = (productName = null) => {
+export const generateWhatsAppLink = (productName = null, customMessage = null) => {
   const name = sanitizeText(productName);
-  const message = name
-    ? `Hello, I am interested in ${name}. Please share the price, availability, sizes, and additional details.`
-    : `Hello, I would like to inquire about your products and services. Please get in touch.`;
+  const message = customMessage
+    ? sanitizeText(customMessage, 400)
+    : name
+      ? `Hello, I am interested in ${name}. Please share the price, availability, sizes, and additional details.`
+      : `Hello, I would like to inquire about your products and services. Please get in touch.`;
 
   return `https://wa.me/${getWhatsAppPhone()}?text=${encodeURIComponent(message)}`;
 };
@@ -79,9 +81,11 @@ export const validateEmail = (email) => {
   return re.test(email);
 };
 
+// International numbers: E.164 allows up to 15 digits; 7 is the shortest real-world number.
 export const validatePhone = (phone) => {
-  const re = /^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/;
-  return re.test(phone.replace(/\D/g, ''));
+  if (!/^[+\d\s().-]+$/.test(phone)) return false;
+  const digits = phone.replace(/\D/g, '');
+  return digits.length >= 7 && digits.length <= 15;
 };
 
 export const getWindowWidth = () => {

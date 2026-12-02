@@ -21,12 +21,14 @@ export const NAV_LINKS = [
   { label: 'Home', path: '/' },
   { label: 'Products', path: '/products' },
   { label: 'Projects', path: '/projects' },
+  { label: 'Trade & Export', path: '/trade' },
   { label: 'About', path: '/about' },
   { label: 'Contact', path: '/contact' },
 ];
 
 export const FOOTER_LINKS = {
   products: [
+    { label: 'CNC Stone Products', path: '/products?category=cnc' },
     { label: 'Marble', path: '/products?category=marble' },
     { label: 'Granite', path: '/products?category=granite' },
     { label: 'Natural Stones', path: '/products?category=natural-stones' },

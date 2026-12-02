@@ -4,11 +4,26 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="LAC Stones Pvt. Ltd. - Nature, crafted for timeless spaces. Premium marble, granite, natural stones & tiles supplier in Jaipur, Rajasthan." />
-    <meta name="keywords" content="marble supplier, granite supplier, natural stone, tiles, premium materials, LAC Stones" />
+    <meta name="description" content="Custom CNC-carved stone, marble, granite and natural stone, made to your drawings and shipped worldwide from Jaipur, India. Trade quotes for architects, builders and importers." />
+    <meta name="keywords" content="CNC stone carving, stone exporter India, marble exporter, granite exporter, natural stone supplier, custom stone fabrication, LAC Stones" />
     <meta name="theme-color" content="#14120f" />
     <meta property="og:image" content="/images/lac-brand.jpg" />
     <title>LAC Stones Pvt. Ltd. - Marble, Granite & Natural Stone Supplier</title>
+    <script>
+      // Apply the saved (or system) theme before first paint to avoid a light flash.
+      (function () {
+        try {
+          var t = localStorage.getItem('lac-theme');
+          if (t !== 'dark' && t !== 'light') {
+            t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          }
+          document.documentElement.setAttribute('data-theme', t);
+        } catch (e) {}
+      })();
+    </script>
+      <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"Organization","name":"LAC Stones Pvt. Ltd.","description":"CNC-carved stone, marble, granite and natural stone exporter from Jaipur, India.","email":"info@lacstones.com","telephone":"+91-9782195383","address":{"@type":"PostalAddress","addressLocality":"Jaipur","addressRegion":"Rajasthan","postalCode":"302001","addressCountry":"IN"},"areaServed":"Worldwide"}
+    </script>
   </head>
   <body>
     <div id="root"></div>

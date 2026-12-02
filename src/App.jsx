@@ -6,6 +6,7 @@ import ProductDetailPage from './pages/ProductDetail';
 import AboutPage from './pages/About';
 import ProjectsPage from './pages/Projects';
 import ContactPage from './pages/Contact';
+import TradePage from './pages/Trade';
 import AdminLayout from './pages/admin/AdminLayout';
 import Dashboard from './pages/admin/Dashboard';
 import ProductsAdmin from './pages/admin/ProductsAdmin';
@@ -34,6 +35,7 @@ function App() {
         <Route path="/about" element={<AboutPage />} />
         <Route path="/projects" element={<ProjectsPage />} />
         <Route path="/contact" element={<ContactPage />} />
+        <Route path="/trade" element={<TradePage />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </Router>
