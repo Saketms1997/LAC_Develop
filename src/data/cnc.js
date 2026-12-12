@@ -20,6 +20,10 @@ export const CNC_SHOWCASE = [
   { type: 'image', src: '/images/cnc/relief-mural.svg', tag: 'Art', title: 'Relief Murals', caption: 'Bas-relief lotus and floral artwork, carved from your design file.' },
 ];
 
+// Launch switch: while true, CNC shows "Coming Soon" everywhere on the public site and
+// the CNC products are hidden from listings. Set to false once the timeline is final.
+export const CNC_COMING_SOON = true;
+
 export const CNC_CATEGORY = {
   name: 'CNC Stone Products',
   description: 'Custom CNC-carved stone: jali screens, 3D panels, columns, temples, fountains and more',

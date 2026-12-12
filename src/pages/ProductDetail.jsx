@@ -6,6 +6,7 @@ import { FormInput, FormTextarea } from '../components/Cards';
 import { useProducts, useCategories } from '../services/store';
 import { generateWhatsAppLink } from '../utils/helpers';
 import { getProductSEO, setPageMeta } from '../utils/seo';
+import { CNC_COMING_SOON } from '../data/cnc';
 
 const ProductDetailPage = () => {
   const PRODUCTS = useProducts();
@@ -20,7 +21,9 @@ const ProductDetailPage = () => {
 
   // Get product ID from URL
   const productId = window.location.pathname.split('/').pop();
-  const product = PRODUCTS.find(p => p.id === productId);
+  const found = PRODUCTS.find(p => p.id === productId);
+  // CNC products are on hold: treat them as not found until CNC_COMING_SOON is switched off.
+  const product = CNC_COMING_SOON && found?.category === 'cnc' ? undefined : found;
 
   React.useEffect(() => {
     if (product) {

@@ -542,3 +542,48 @@
 /* Trade pages: FAQ accordion */
 .faq-item summary::-webkit-details-marker { display: none; }
 .faq-item summary:focus-visible { outline: 2px solid var(--color-yellow-600); outline-offset: 2px; border-radius: 0.75rem; }
+
+/* ---------- CNC "Coming Soon" ---------- */
+.cs-root { position: relative; overflow: hidden; background: linear-gradient(180deg, #292524, #1c1917); color: #fff; isolation: isolate; }
+.cs-band { padding: 5rem 0; }
+.cs-page { border-radius: 1.5rem; padding: 3.5rem 0; }
+.cs-inner { position: relative; z-index: 2; max-width: 44rem; margin: 0 auto; padding: 0 1.25rem; text-align: center; }
+.cs-content { display: flex; flex-direction: column; align-items: center; }
+
+.cs-preview { position: absolute; inset: 0; z-index: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: .75rem; padding: 1.5rem; opacity: .22; filter: blur(2px) grayscale(.3); transform: rotate(-3deg) scale(1.15); }
+.cs-tile { border-radius: .75rem; overflow: hidden; animation: csFloat 9s ease-in-out infinite; animation-delay: calc(var(--i) * -1.4s); }
+.cs-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cs-veil { position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(28,25,23,.55) 0%, rgba(28,25,23,.92) 70%); }
+@keyframes csFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+
+.cs-badge { display: inline-flex; align-items: center; gap: .6rem; padding: .45rem 1.1rem; border: 1px solid rgba(250,204,21,.45); border-radius: 999px; background: rgba(250,204,21,.08); color: #fde047; font-size: .72rem; font-weight: 600; letter-spacing: .28em; text-transform: uppercase; }
+.cs-pulse { width: .5rem; height: .5rem; border-radius: 50%; background: #facc15; box-shadow: 0 0 0 0 rgba(250,204,21,.6); animation: csPulse 2s infinite; }
+@keyframes csPulse { 70% { box-shadow: 0 0 0 .6rem rgba(250,204,21,0); } 100% { box-shadow: 0 0 0 0 rgba(250,204,21,0); } }
+
+.cs-kicker { margin-top: 1.75rem; color: #a8a29e; font-size: .72rem; letter-spacing: .32em; text-transform: uppercase; }
+.cs-title { margin-top: .5rem; font-family: var(--font-serif, Georgia, serif); font-size: clamp(2.5rem, 7vw, 4.25rem); line-height: 1.05; font-weight: 600; }
+.cs-title span { font-style: italic; color: #fde047; }
+.cs-lead { margin-top: 1.25rem; max-width: 36rem; color: #d6d3d1; font-weight: 300; font-size: 1.05rem; line-height: 1.7; }
+
+.cs-highlights { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: .75rem; width: 100%; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); }
+.cs-highlights li { display: flex; gap: .7rem; align-items: flex-start; text-align: left; padding: .9rem 1rem; border: 1px solid rgba(255,255,255,.1); border-radius: .85rem; background: rgba(255,255,255,.04); color: #facc15; }
+.cs-highlights span { display: flex; flex-direction: column; font-size: .8rem; color: #a8a29e; line-height: 1.4; }
+.cs-highlights strong { color: #fff; font-weight: 600; font-size: .88rem; }
+
+.cs-form { display: flex; flex-direction: column; gap: .75rem; width: 100%; max-width: 30rem; margin-top: 2rem; }
+@media (min-width: 560px) { .cs-form { flex-direction: row; } }
+.cs-input-wrap { flex: 1; display: flex; align-items: center; gap: .6rem; padding: 0 1rem; border: 1px solid rgba(255,255,255,.2); border-radius: 999px; background: rgba(255,255,255,.06); color: #a8a29e; transition: border-color .2s, box-shadow .2s; }
+.cs-input-wrap:focus-within { border-color: #facc15; box-shadow: 0 0 0 3px rgba(250,204,21,.2); }
+.cs-input-wrap input { flex: 1; min-width: 0; padding: .85rem 0; background: transparent; border: 0; outline: 0; color: #fff; font-size: .95rem; }
+.cs-input-wrap input::placeholder { color: #78716c; }
+.cs-done { display: inline-flex; align-items: center; gap: .6rem; margin-top: 2rem; padding: .85rem 1.25rem; border-radius: 999px; background: rgba(34,197,94,.12); border: 1px solid rgba(34,197,94,.4); color: #86efac; font-size: .95rem; }
+
+.cs-actions { margin-top: 1.75rem; display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.75rem; }
+.cs-link { display: inline-flex; align-items: center; gap: .45rem; color: #e7e5e4; font-size: .85rem; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(250,204,21,.5); transition: color .2s; }
+.cs-link:hover { color: #fde047; }
+
+@media (prefers-reduced-motion: reduce) { .cs-tile, .cs-pulse { animation: none; } }
+@media (max-width: 640px) { .cs-preview { grid-template-columns: repeat(3, 1fr); } .cs-band { padding: 3.5rem 0; } }
+
+/* Coming Soon ribbon on timeline cards */
+.cnc-soon { position: absolute; top: .75rem; right: .75rem; z-index: 3; padding: .3rem .75rem; border-radius: 999px; background: #facc15; color: #1c1917; font-size: .62rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; box-shadow: 0 4px 14px rgba(0,0,0,.35); }

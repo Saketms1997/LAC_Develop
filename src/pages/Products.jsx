@@ -5,9 +5,15 @@ import { ProductCard } from '../components/Cards';
 import { Navbar, Footer, WhatsAppButton, Breadcrumb, EmptyState } from '../components/Layout';
 import { useProducts, useCategories } from '../services/store';
 import { setPageMeta, SEO_METADATA } from '../utils/seo';
+import CncComingSoon from '../components/CncComingSoon';
+import { CNC_COMING_SOON } from '../data/cnc';
 
 const ProductsPage = () => {
-  const PRODUCTS = useProducts();
+  const ALL_PRODUCTS = useProducts();
+  const PRODUCTS = useMemo(
+    () => (CNC_COMING_SOON ? ALL_PRODUCTS.filter(p => p.category !== 'cnc') : ALL_PRODUCTS),
+    [ALL_PRODUCTS]
+  );
   const CATEGORIES = useCategories();
   const [navOpen, setNavOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
@@ -98,7 +104,7 @@ const ProductsPage = () => {
               Our Products
             </h1>
             <p className="text-lg text-marble-cream max-w-2xl mx-auto">
-              Our specialty is custom CNC-carved stone. Browse it alongside our premium marble, granite, natural stones and tiles.
+              Browse our premium marble, granite, natural stones and tiles. Our CNC-carved stone range is coming soon.
             </p>
           </motion.div>
         </div>
@@ -167,6 +173,11 @@ const ProductsPage = () => {
                       }`}
                     >
                       {category.name}
+                      {CNC_COMING_SOON && key === 'cnc' && (
+                        <span className="ml-2 align-middle text-[0.6rem] font-semibold uppercase tracking-widest text-yellow-700 bg-yellow-100 rounded-full px-2 py-0.5">
+                          Soon
+                        </span>
+                      )}
                     </button>
                   ))}
                 </div>
@@ -221,7 +232,9 @@ const ProductsPage = () => {
 
               {/* Results Count */}
               <div className="bg-marble-cream rounded-lg p-4 text-center">
-                <p className="text-stone-900 font-semibold">{filteredProducts.length} Products</p>
+                <p className="text-stone-900 font-semibold">
+                  {CNC_COMING_SOON && selectedCategory === 'cnc' ? 'Coming Soon' : `${filteredProducts.length} Products`}
+                </p>
               </div>
             </motion.div>
           </div>
@@ -240,7 +253,9 @@ const ProductsPage = () => {
             </div>
 
             {/* Products */}
-            {filteredProducts.length > 0 ? (
+            {CNC_COMING_SOON && selectedCategory === 'cnc' ? (
+              <CncComingSoon variant="page" />
+            ) : filteredProducts.length > 0 ? (
               <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-8">
                 {filteredProducts.map((product) => (
                   <ProductCard key={product.id} product={product} />

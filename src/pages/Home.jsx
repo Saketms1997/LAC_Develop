@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ChevronRight, Award, TrendingUp, Zap, DollarSign, Users, Shield, ArrowRight } from 'lucide-react';
 import CncTimeline from '../components/CncTimeline';
+import { CNC_COMING_SOON } from '../data/cnc';
 import { AudienceSection, ProcessSection, ExportSection } from '../components/TradeSections';
 import { ProductCard, TestimonialCard, FeatureCard, ProjectCard } from '../components/Cards';
 import { Navbar, Footer, WhatsAppButton, Breadcrumb } from '../components/Layout';
@@ -12,7 +13,8 @@ import { generateWhatsAppLink, truncateText } from '../utils/helpers';
 import { setPageMeta, SEO_METADATA } from '../utils/seo';
 
 const HomePage = () => {
-  const PRODUCTS = useProducts();
+  const ALL_PRODUCTS = useProducts();
+  const PRODUCTS = CNC_COMING_SOON ? ALL_PRODUCTS.filter(p => p.category !== 'cnc') : ALL_PRODUCTS;
   const CATEGORIES = useCategories();
   const [navOpen, setNavOpen] = useState(false);
 

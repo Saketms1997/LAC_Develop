@@ -130,7 +130,7 @@ export const Navbar = ({ isOpen, setIsOpen }) => {
 export const Footer = () => {
   const footerLinks = {
     products: [
-      { id: 'cnc', label: 'CNC Stone Products', path: '/products?category=cnc' },
+      { id: 'cnc', label: 'CNC Stone Products (Coming Soon)', path: '/products?category=cnc' },
       { id: 'marble', label: 'Marble', path: '/products?category=marble' },
       { id: 'granite', label: 'Granite', path: '/products?category=granite' },
       { id: 'natural-stones', label: 'Natural Stones', path: '/products?category=natural-stones' },

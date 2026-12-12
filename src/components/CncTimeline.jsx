@@ -1,6 +1,6 @@
 import React from 'react';
 import { ArrowRight, Pause, Play } from 'lucide-react';
-import { CNC_SHOWCASE } from '../data/cnc';
+import { CNC_SHOWCASE, CNC_COMING_SOON } from '../data/cnc';
 
 const Media = ({ item, eager }) =>
   item.type === 'video' ? (
@@ -37,6 +37,7 @@ const CncTimeline = ({ items = CNC_SHOWCASE }) => {
           <div className="cnc-frame">
             <Media item={item} eager={copy === 0 && i < 3} />
             <span className="cnc-tag">{item.tag}</span>
+            {CNC_COMING_SOON && <span className="cnc-soon">Coming Soon</span>}
           </div>
           <div className="cnc-body">
             <h3>{item.title}</h3>
@@ -50,7 +51,12 @@ const CncTimeline = ({ items = CNC_SHOWCASE }) => {
     <section className="cnc-section relative overflow-hidden py-20 bg-gradient-to-b from-stone-800 to-stone-900" aria-labelledby="cnc-heading">
       <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
         <div className="text-center mb-14">
-          <span className="text-yellow-400 font-semibold uppercase tracking-[0.3em] text-xs">Our Specialty</span>
+          {CNC_COMING_SOON && (
+            <span className="cs-badge mb-5">
+              <span className="cs-pulse" aria-hidden="true" /> Coming Soon
+            </span>
+          )}
+          <span className="block text-yellow-400 font-semibold uppercase tracking-[0.3em] text-xs">Our Specialty</span>
           <h2 id="cnc-heading" className="font-serif text-4xl md:text-5xl font-semibold text-white mt-3">
             CNC Crafted <span className="italic text-yellow-300">Stone</span>
           </h2>
@@ -73,7 +79,7 @@ const CncTimeline = ({ items = CNC_SHOWCASE }) => {
 
       <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 mt-12 flex flex-wrap items-center justify-center gap-4">
         <a href="/products?category=cnc" className="btn-accent inline-flex items-center gap-2">
-          Explore CNC Products <ArrowRight size={16} />
+          {CNC_COMING_SOON ? 'Get notified at launch' : 'Explore CNC Products'} <ArrowRight size={16} />
         </a>
         <button
           type="button"
